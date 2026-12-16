@@ -1,0 +1,4 @@
+streamlit
+plotly
+sckit_learn
+pandas
