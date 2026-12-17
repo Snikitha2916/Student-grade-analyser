@@ -209,8 +209,8 @@ st.markdown(
 with st.sidebar:
     st.header("Add Student Record")
     with st.form("student_form", clear_on_submit=True):
-        name = st.text_input("Full Name", placeholder="Enter your name")
-        roll_no = st.text_input("Roll Number", placeholder="Enter your Roll no")
+        name = st.text_input("Full Name", placeholder="Enter student name")
+        roll_no = st.text_input("Roll Number", placeholder="Enter your Roll no (e.g,. CS101)")
 
         st.markdown("**Enter Marks (0 – 100)**")
         marks = {}
