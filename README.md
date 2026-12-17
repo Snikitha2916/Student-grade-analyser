@@ -1,12 +1,10 @@
-# 📊 Student Academic Performance Analyzer
+# Student Academic Performance Analyzer
 
 An interactive dashboard that turns raw student marks into rankings, grades, charts and machine learning insights. Built with Python and Streamlit as part of my **AI & ML Internship at Codomax Digital Solutions**.
 
-![Dashboard overview](screenshots/dashboard.png)
-
 ---
 
-## ✨ Features
+## Features
 
 - **Automated grading:** calculates total marks, percentage, grade and pass/fail status for every student
 - **Merit leaderboard:** ranked table with progress bars and color-coded results
@@ -22,7 +20,7 @@ An interactive dashboard that turns raw student marks into rankings, grades, cha
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Area | Tools |
 |---|---|
@@ -35,21 +33,20 @@ An interactive dashboard that turns raw student marks into rankings, grades, cha
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 student-grade-analyser/
 ├── app.py               # Streamlit dashboard (UI, charts, ML insights)
 ├── grade_analyzer.py    # Core logic: grading, pass/fail, ranking
 ├── requirements.txt     # Python dependencies
-├── .streamlit/
-│   └── config.toml      # Theme colors
-└── screenshots/         # Images used in this README
+└── .streamlit/
+    └── config.toml      # Theme colors
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 **1. Clone the repository**
 
@@ -74,7 +71,7 @@ The dashboard opens in your browser at `http://localhost:8501` (Streamlit may us
 
 ---
 
-## 📖 How to Use
+## How to Use
 
 1. Enter a student's name, roll number and marks in the sidebar, then click **Analyze & Add**.
 2. Or click **Load sample data** to add 15 sample students.
@@ -87,7 +84,7 @@ The dashboard opens in your browser at `http://localhost:8501` (Streamlit may us
 
 ---
 
-## 🤖 Machine Learning Details
+## Machine Learning Details
 
 | Feature | Method | Notes |
 |---|---|---|
@@ -99,7 +96,7 @@ The dashboard opens in your browser at `http://localhost:8501` (Streamlit may us
 
 ---
 
-## ⚙️ Customization
+## Customization
 
 - **Grades and pass mark:** edit the grading rules and `PASS_MARK` in `grade_analyzer.py`
 - **Subjects:** change the `SUBJECTS` list in `grade_analyzer.py`
@@ -107,37 +104,9 @@ The dashboard opens in your browser at `http://localhost:8501` (Streamlit may us
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - Bulk upload of student marks through a CSV file
 - PDF report for each student
 - Tracking a student's progress across multiple exams
 - Saving records to a database
-
----
-
-## 📸 Screenshots
-
-| Overview | Scorecard |
-|---|---|
-| ![Overview](screenshots/overview.png) | ![Scorecard](screenshots/scorecard.png) |
-
-| AI Insights | Data |
-|---|---|
-| ![AI Insights](screenshots/ai-insights.png) | ![Data](screenshots/data.png) |
-
----
-
-## 👩‍💻 Author
-
-**Snikitha Sekar**
-AI & ML Intern, Codomax Digital Solutions
-
-- GitHub: [@Snikitha2916](https://github.com/Snikitha2916)
-- LinkedIn: [add your profile link]
-
----
-
-## 📄 Note
-
-This project uses sample data only. No real student information is included.
