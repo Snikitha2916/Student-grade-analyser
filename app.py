@@ -18,11 +18,7 @@ try:
 except ImportError:
     SKLEARN_OK = False
 
-# ---------------------------------------------------------------------------
-# Color theme: change ACTIVE_THEME to "midnight", "forest", "wine", "violet", "dark",
-# "teal", "sunset", "ocean" or "rose"
-# (also set primaryColor in .streamlit/config.toml to the "primary" value)
-# ---------------------------------------------------------------------------
+
 THEMES = {
     "teal": dict(g1="#0F766E", g2="#0891B2", t1="#5EEAD4", t2="#67E8F9", accent="#2DD4BF",
                  bg="#071A1A", panel="#0F2A2A", scale="Teal", primary="#14B8A6",
@@ -60,16 +56,14 @@ THEMES = {
 ACTIVE_THEME = "midnight"
 T = THEMES[ACTIVE_THEME]
 
-# ---------------------------------------------------------------------------
-# Page setup
-# ---------------------------------------------------------------------------
+
 st.set_page_config(
     page_title="Student Grade Analyzer | AI & ML Track",
     page_icon="🎓",
     layout="wide",
 )
 
-# Works on both old and new Streamlit versions (use_container_width -> width)
+
 STRETCH = (
     {"width": "stretch"}
     if "width" in inspect.signature(st.plotly_chart).parameters
@@ -103,9 +97,7 @@ SAMPLE_NAMES = [
 CHART_COLORS = T["chart"]
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+
 def kpi(col, icon, title, value, sub=""):
     col.markdown(
         f'<div class="kpi"><div class="kpi-title">{icon} {title}</div>'
@@ -204,9 +196,6 @@ def load_sample():
         )
 
 
-# ---------------------------------------------------------------------------
-# State and header
-# ---------------------------------------------------------------------------
 if "students" not in st.session_state:
     st.session_state.students = []
 
@@ -216,14 +205,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------------------------------------------------------------------------
-# Sidebar
-# ---------------------------------------------------------------------------
+
 with st.sidebar:
     st.header("Add Student Record")
     with st.form("student_form", clear_on_submit=True):
-        name = st.text_input("Full Name", placeholder="e.g., Aarav Nair")
-        roll_no = st.text_input("Roll Number", placeholder="e.g., CS101")
+        name = st.text_input("Full Name", placeholder="Enter your name")
+        roll_no = st.text_input("Roll Number", placeholder="Enter your Roll no")
 
         st.markdown("**Enter Marks (0 – 100)**")
         marks = {}
@@ -257,9 +244,7 @@ with st.sidebar:
 
 students = st.session_state.students
 
-# ---------------------------------------------------------------------------
-# Empty state
-# ---------------------------------------------------------------------------
+
 if not students:
     st.info(
         "Add a student in the left sidebar, or click **Load sample data** "
@@ -267,9 +252,6 @@ if not students:
     )
     st.stop()
 
-# ---------------------------------------------------------------------------
-# Data prep
-# ---------------------------------------------------------------------------
 ranked = rank_students(students)
 df = build_df(ranked)
 n = len(df)
@@ -290,9 +272,7 @@ tab_overview, tab_card, tab_ai, tab_data = st.tabs(
     ["📊 Overview", "👤 Scorecard", "🤖 AI Insights", "📁 Data"]
 )
 
-# ---------------------------------------------------------------------------
-# Tab 1: Overview
-# ---------------------------------------------------------------------------
+
 with tab_overview:
     st.subheader("🏆 Class Merit Leaderboard")
     view = df[["Rank", "Roll No", "Student Name", "Total", "Percentage", "Grade", "Status"]].copy()
@@ -348,9 +328,7 @@ with tab_overview:
         )
         st.plotly_chart(style_fig(fig), **STRETCH)
 
-# ---------------------------------------------------------------------------
-# Tab 2: Individual scorecard
-# ---------------------------------------------------------------------------
+
 with tab_card:
     st.subheader("📋 Individual Scorecard & Subject Breakdown")
     labels = [f"{s['roll_no']} — {s['name']}" for s in ranked]
@@ -383,9 +361,7 @@ with tab_card:
     with right_col:
         st.plotly_chart(radar_chart(selected, subject_avg), **STRETCH)
 
-# ---------------------------------------------------------------------------
-# Tab 3: AI insights
-# ---------------------------------------------------------------------------
+
 with tab_ai:
     st.subheader("💡 Auto-Generated Insights")
     strongest_subj = subject_avg.idxmax()
@@ -488,9 +464,6 @@ with tab_ai:
         st.metric(f"Predicted {target} marks", f"{predicted:.1f}")
         st.caption(f"Model fit (R²): {r2:.2f}, trained on {n} students. Accuracy improves with more data.")
 
-# ---------------------------------------------------------------------------
-# Tab 4: Data and export
-# ---------------------------------------------------------------------------
 with tab_data:
     st.subheader("📁 Full Records")
     st.dataframe(df, hide_index=True, **STRETCH)
