@@ -24,7 +24,7 @@ st.set_page_config(
     layout="wide",
 )
 
-# Works on both old and new Streamlit versions (use_container_width -> width)
+
 STRETCH = (
     {"width": "stretch"}
     if "width" in inspect.signature(st.plotly_chart).parameters
@@ -73,11 +73,30 @@ table.lb tbody tr:nth-child(odd){background:#F6F9FF;}
 .pill.ok{background:#DCFCE7;color:#15803D;}
 .pill.bad{background:#FEE2E2;color:#B91C1C;}
 [data-testid="stMetric"]{background:#F3F7FE;border-radius:12px;padding:10px 12px;}
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3,[data-testid="stSidebar"] label,[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,[data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stMarkdownContainer"] p{color:#1E2A5A !important;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *{color:#64748B !important;}
+[data-testid="stMain"] h1,[data-testid="stMain"] h2,[data-testid="stMain"] h3,[data-testid="stMain"] h4,[data-testid="stMain"] [data-testid="stWidgetLabel"] *,[data-testid="stMain"] [data-testid="stCaptionContainer"] *{color:#1E2A5A !important;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li,[data-testid="stMain"] [data-testid="stMarkdownContainer"] strong{color:#1E2A5A !important;}
+[data-testid="stToolbar"] button,[data-testid="stToolbar"] a,[data-testid="stToolbar"] span{color:#1E2A5A !important;}
+[data-testid="stForm"]{border-color:#D5DFF2 !important;background:#FFFFFF;border-radius:14px;}
+input,textarea,[data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="select"] > div{background:#FFFFFF !important;color:#1E2A5A !important;border-color:#D5DFF2 !important;}
+[data-baseweb="select"] *{color:#1E2A5A !important;}
+input::placeholder{color:#94A3B8 !important;}
+[data-testid="stNumberInputStepUp"],[data-testid="stNumberInputStepDown"]{background:#F1F6FE !important;color:#1E2A5A !important;}
+[data-testid="stNumberInputStepUp"] svg,[data-testid="stNumberInputStepDown"] svg{fill:#1E2A5A !important;}
+[data-baseweb="popover"] ul,[data-baseweb="popover"] [data-baseweb="menu"]{background:#FFFFFF !important;}
+[data-baseweb="popover"] li,[data-baseweb="popover"] li *{color:#1E2A5A !important;}
+button[data-testid^="stBaseButton-primary"]{background:#2F6FDE !important;border:1px solid #2F6FDE !important;}
+button[data-testid^="stBaseButton-primary"] *{color:#FFFFFF !important;}
+button[data-testid^="stBaseButton-secondary"]{background:#FFFFFF !important;border:1px solid #D5DFF2 !important;}
+button[data-testid^="stBaseButton-secondary"] *{color:#1E2A5A !important;}
+[data-testid="stMetricLabel"] *,[data-testid="stMetricValue"] *{color:#1E2A5A !important;}
+.empty-note{background:#EAF1FF;border:1px solid #D5E3FB;color:#1E2A5A;border-radius:12px;padding:16px 20px;font-size:.95rem;}
 </style>""",
     unsafe_allow_html=True,
 )
 
-# Demo students: (name, roll no, percentage, spread pattern)
+
 SAMPLE_STUDENTS = [
     ("Meera Iyer", "CS102", 91.2, "high"),
     ("Arjun Reddy", "CS108", 90.6, "high"),
@@ -101,7 +120,6 @@ SPREADS = {
     "low": [3, 5, -4, 1, -5],
     "fail": [-8, 7, -10, 12, -1],
 }
-
 
 
 def svg(paths, size=34, color=BLUE, width=2):
@@ -130,6 +148,7 @@ ICON_TROPHY = (
 )
 
 
+
 def kpi(col, icon_paths, title, value, sub=""):
     sub_html = f'<div class="kpi-sub">{html.escape(sub)}</div>' if sub else ""
     col.markdown(
@@ -138,6 +157,10 @@ def kpi(col, icon_paths, title, value, sub=""):
         f'<div class="kpi-value">{html.escape(str(value))}</div>{sub_html}</div></div>',
         unsafe_allow_html=True,
     )
+
+
+def note(text):
+    st.markdown(f'<div class="empty-note">{text}</div>', unsafe_allow_html=True)
 
 
 def card_title(text):
@@ -254,6 +277,7 @@ def load_sample():
         st.session_state.students.append(analyze_student(name, roll, marks))
 
 
+
 if "students" not in st.session_state:
     st.session_state.students = []
 
@@ -270,7 +294,7 @@ with st.sidebar:
     st.header("Add Student Record")
     with st.form("student_form", clear_on_submit=True):
         name = st.text_input("Full Name", placeholder="Enter student name")
-        roll_no = st.text_input("Roll Number", placeholder="Enter Roll number (e.g., CS101)")
+        roll_no = st.text_input("Roll Number", placeholder="Enter Roll no (e.g., CS101)")
 
         st.markdown("**Enter Marks (0 â€“ 100)**")
         marks = {}
@@ -300,16 +324,21 @@ with st.sidebar:
         st.session_state.students = []
         st.rerun()
 
+    if (st.get_option("theme.base") or "") != "light":
+        st.caption(
+            "Tip: copy config.toml into a folder named .streamlit next to app.py "
+            "and restart the app to get the exact colors."
+        )
+
 students = st.session_state.students
 
 
 if not students:
-    st.info(
-        "Add a student in the left sidebar, or click **Load sample data** "
+    note(
+        "Add a student in the left sidebar, or click <b>Load sample data</b> "
         "to see the full dashboard instantly."
     )
     st.stop()
-
 
 ranked = rank_students(students)
 df = build_df(ranked)
@@ -327,7 +356,6 @@ kpi(k4, ICON_TROPHY, "Top performer", top["name"], f"{top['percentage']:.1f}% â€
 
 st.write("")
 tab_overview, tab_card, tab_ai, tab_data = st.tabs(["Overview", "Scorecard", "AI Insights", "Data"])
-
 
 with tab_overview:
     c_left, c_mid, c_right = st.columns([1.5, 1, 1.1])
@@ -455,7 +483,7 @@ with tab_ai:
         if not SKLEARN_OK:
             st.warning("Install scikit-learn to enable this section: pip install scikit-learn")
         elif n < 4:
-            st.info("Add at least 4 students (or load sample data) to see clustering.")
+            note("Add at least 4 students (or load sample data) to see clustering.")
         else:
             features = df[SUBJECTS].to_numpy()
             k = 3 if n >= 6 else 2
@@ -499,7 +527,7 @@ with tab_ai:
         if not SKLEARN_OK:
             st.warning("Install scikit-learn to enable this section: pip install scikit-learn")
         elif n < 5 or len(SUBJECTS) < 2:
-            st.info("Add at least 5 students (or load sample data) to train the model.")
+            note("Add at least 5 students (or load sample data) to train the model.")
         else:
             target = st.selectbox("Subject to predict", SUBJECTS)
             other = [s for s in SUBJECTS if s != target]
